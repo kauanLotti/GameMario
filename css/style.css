@@ -17,6 +17,8 @@
     height: 80px;
     position: absolute;
     bottom: -80px;  
+
+    z-index: 1;
 }
 
 .pipe{
@@ -25,12 +27,15 @@
     width: 80px;
     animation: pipe_animation 1s linear infinite;
 
+    z-index: 2;
 }
 
 .mario{
     width: 110px;
     position: absolute;
     bottom: 0;
+
+    z-index: 2;
     
 }
 
@@ -41,9 +46,32 @@
 
 .clouds{
     position: absolute;
-    width: 550px;
+    top: 0;
+    left:0;
+    width: 200%;
+    height: 100%;
+
+    background: url('../images/clouds.png');
+    background-repeat: repeat-x;
+    background-size: 500px auto; 
+
     animation: clouds_animation 20s linear infinite;
+    z-index: 0;
 }
+
+.gameover{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+
+    display: none;
+
+    z-index: 1;
+
+} 
+
 
 
 @keyframes pipe_animation{
@@ -76,9 +104,9 @@
 
 @keyframes clouds_animation{
     from{
-        right: -550px;
+        background-position-x: 0;
     }
     to{
-        right: 100%;
+        background-position-x: -550px;
     }
 }

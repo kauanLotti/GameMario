@@ -1,6 +1,9 @@
 const mario = document.querySelector('.mario');
 const pipe = document.querySelector('.pipe');
-const clouds = document.querySelector('.clouds');
+const gameover = document.querySelector('.gameover');
+const music = document.querySelector('#music');
+ 
+
 
 
 const jump = () => {
@@ -14,7 +17,7 @@ const jump = () => {
 const loop = setInterval(() => {
     const pipePosition = pipe.offsetLeft;
     const marioPosition = +window.getComputedStyle(mario).bottom.replace('px', '');
-    const cloudsPosition = +window.getComputedStyle(clouds).left.replace('px', '');
+
     
     if(pipePosition <= 80 && pipePosition > 0 && marioPosition < 80 ){
         pipe.style.animation = 'none';
@@ -23,12 +26,13 @@ const loop = setInterval(() => {
         mario.style.animation = 'none'; 
         mario.style.bottom = `${marioPosition}px`; 
 
-        clouds.style.animation = 'paused';
-        clouds.style.left = `${cloudsPosition}px`;
+  
 
         mario.src = './images/game-over.png';
         mario.style.width = '75px';
         mario.style.marginLeft = '20px';
+
+        gameover.style.display = 'block';
         
 
         clearInterval(loop);
@@ -39,3 +43,9 @@ const loop = setInterval(() => {
 },10);
 
 document.addEventListener('keydown', jump );
+
+ music.volume = 0.5;;
+
+document.addEventListener('keydown', () => {
+    music.play();})
+    
